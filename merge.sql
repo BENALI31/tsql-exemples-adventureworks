@@ -36,7 +36,6 @@ select MAX(AddressID) from Person.Address ;  --c'est pour trouver la derniere li
 select  * from Person.Address
 select top 2 * from Person.Person;
 select top 2 * from  Person.BusinessEntityAddress;
-select  * from #AddressUpdates;
 
 -- Table temporaire avec nouvelles données (mises à jour + nouvelles adresses)
 CREATE TABLE #AddressUpdates (
@@ -49,6 +48,8 @@ CREATE TABLE #AddressUpdates (
 INSERT INTO #AddressUpdates VALUES
 (1, 'BENALI Street', 'MOSTA_MERGE', '24001'),   -- Mise à jour pour ID existant
 (99999, 'BENALI Maple Ave', 'PortlandMERGE', '25205'); -- Nouvelle adresse pour ID inexistant
+
+select  * from #AddressUpdates;
 
 -- MERGE gérant UPDATE + INSERT
 MERGE INTO Person.Address AS cible
