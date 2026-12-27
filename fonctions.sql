@@ -9,14 +9,15 @@ Create FUNCTION [dbo].[Last_id_Order](@CustomerID [INT])
 RETURNS INT 
 AS 
 BEGIN
-    DECLARE @ListPrice int;
+    DECLARE @LastOrderID int;
 
-    select @ListPrice = max(SALES_ORDER.SalesOrderID) 
+    select @LastOrderID = max(SALES_ORDER.SalesOrderID) 
 	from [Sales].[SalesOrderHeader] SALES_ORDER
 	where SALES_ORDER.CustomerID = @CustomerID
 
-    RETURN @ListPrice;
+    RETURN @LastOrderID;
 END;
+GO
 
 --Test
 select [dbo].[Last_id_Order](29515);
